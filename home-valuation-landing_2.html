@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What's Your Omaha Home Worth in 2026?</title>
+<meta name="description" content="Get a free, no-obligation home valuation from a local Omaha agent. Real comps, real numbers, in your inbox in 24 hours." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1d2420;
+  --char: #2a322c;
+  --slate: #5b6a5f;
+  --mist: #95a299;
+  --line: #dde2d7;
+  --frost: #ecefe5;
+  --paper: #f6f8ee;
+  --primary: #4a8b3f;
+  --primary-deep: #36702c;
+  --primary-soft: #6cb558;
+  --accent: #8dd073;
+  --success: #6b8e4e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ============== TINY NAV (no menu — just trust signal) ============== */
+.top-bar {
+  background: var(--frost);
+  padding: 0.6rem 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--slate);
+  border-bottom: 1px solid var(--line);
+}
+
+.top-bar strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.brand-bar {
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  background: var(--primary);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--paper);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ============== HERO ============== */
+.hero {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(15, 20, 25, 0.4) 0%, rgba(15, 20, 25, 0.7) 100%),
+    url('https://images.pexels.com/photos/1396122/pexels-photo-1396122.jpeg?auto=compress&cs=tinysrgb&w=2400');
+  background-size: cover;
+  background-position: center;
+  padding: 4rem 1.5rem;
+  color: var(--paper);
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-text { padding: 1rem 0; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(141, 208, 115, 0.2);
+  border: 1px solid rgba(141, 208, 115, 0.5);
+  color: var(--accent);
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+}
+
+.hero-badge::before {
+  content: "●";
+  font-size: 0.7rem;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 .accent {
+  color: var(--primary-soft);
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 2rem;
+  max-width: 480px;
+}
+
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero-trust-item::before {
+  content: "✓";
+  color: var(--primary-soft);
+  font-weight: 700;
+}
+
+/* The form card */
+.form-card {
+  background: #ffffff;
+  color: var(--ink);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(29, 36, 32, 0.25);
+}
+
+.form-card-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.form-card-eyebrow {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.form-card-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+
+.form-card-sub {
+  font-size: 0.875rem;
+  color: var(--slate);
+}
+
+.form-group { margin-bottom: 1rem; }
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--char);
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  border-radius: 8px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(74, 139, 63, 0.15);
+}
+
+.form-submit {
+  width: 100%;
+  padding: 1rem;
+  background: var(--primary);
+  color: var(--paper);
+  border: none;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.15s, transform 0.1s;
+  margin-top: 0.5rem;
+}
+
+.form-submit:hover { background: var(--primary-deep); }
+.form-submit:active { transform: translateY(1px); }
+
+.form-disclaimer {
+  font-size: 0.75rem;
+  color: var(--mist);
+  margin-top: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 2.5rem 1.25rem; }
+  .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-trust { gap: 0.75rem 1rem; font-size: 0.8rem; }
+  .form-card { padding: 1.5rem; }
+}
+
+/* ============== HOW IT WORKS ============== */
+.how-section {
+  padding: 4rem 1.5rem;
+  background: var(--frost);
+}
+
+.how-inner { max-width: 1100px; margin: 0 auto; }
+
+.section-eyebrow {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-align: center;
+  margin-bottom: 3rem;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.step {
+  background: var(--paper);
+  padding: 1.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  position: relative;
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--primary);
+  color: var(--paper);
+  border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.step h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.5rem;
+}
+
+.step p {
+  font-size: 0.9rem;
+  color: var(--slate);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .how-section { padding: 3rem 1.25rem; }
+  .steps { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+/* ============== TRUST BAND ============== */
+.trust-band {
+  padding: 3rem 1.5rem;
+  background: var(--paper);
+}
+
+.trust-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  text-align: center;
+}
+
+.trust-stat-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.trust-stat-label {
+  font-size: 0.85rem;
+  color: var(--slate);
+}
+
+@media (max-width: 768px) {
+  .trust-band { padding: 2.5rem 1.25rem; }
+  .trust-inner { grid-template-columns: repeat(2, 1fr); gap: 1.75rem; }
+}
+
+/* ============== TESTIMONIAL ============== */
+.testimonial {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 4rem 1.5rem;
+}
+
+.testimonial-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stars {
+  color: var(--primary-soft);
+  font-size: 1.25rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 1.25rem;
+}
+
+.testimonial blockquote {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.2rem, 2.25vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  margin-bottom: 1.5rem;
+}
+
+.testimonial-author {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.testimonial-author strong {
+  display: block;
+  font-weight: 600;
+  color: var(--paper);
+  margin-bottom: 0.15rem;
+}
+
+@media (max-width: 768px) {
+  .testimonial { padding: 3rem 1.25rem; }
+}
+
+/* ============== SECONDARY CTA ============== */
+.cta {
+  padding: 5rem 1.5rem;
+  background: var(--frost);
+  text-align: center;
+}
+
+.cta h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta p {
+  font-size: 1.05rem;
+  color: var(--slate);
+  margin-bottom: 2rem;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--primary);
+  color: var(--paper);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.cta-btn:hover { background: var(--primary-deep); transform: translateY(-1px); }
+
+.cta-btn::after { content: "→"; }
+
+@media (max-width: 768px) {
+  .cta { padding: 3.5rem 1.25rem; }
+}
+
+/* ============== FOOTER ============== */
+footer {
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.55);
+  padding: 2.5rem 1.5rem 1.5rem;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.footer-brand {
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--paper);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-brand .brand-mark { background: var(--primary-soft); color: var(--ink); }
+
+.footer-text {
+  margin-bottom: 1rem;
+  line-height: 1.65;
+}
+
+.footer-meta {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.spec-note {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.85rem 1.1rem;
+  margin-top: 1rem;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.55;
+  border-radius: 6px;
+  text-align: left;
+}
+
+.spec-note strong { color: rgba(255, 255, 255, 0.65); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <strong>Limited offer</strong> · Free home valuation, no obligation. Reports sent within 24 hours.
+</div>
+
+<div class="brand-bar">
+  <div class="brand">
+    <div class="brand-mark">B</div>
+    Bennett Realty · Omaha
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">Updated for 2026 market</div>
+      <h1>What's your Omaha home worth <span class="accent">today?</span></h1>
+      <p class="hero-sub">Get a real, comp-based valuation from a local agent — not an algorithm. Delivered in 24 hours, with no obligation to list.</p>
+      <div class="hero-trust">
+        <div class="hero-trust-item">No obligation</div>
+        <div class="hero-trust-item">Local comps</div>
+        <div class="hero-trust-item">24-hour turnaround</div>
+      </div>
+    </div>
+
+    <form class="form-card" onsubmit="event.preventDefault(); alert('This is a demo form. In a real campaign, this would submit to your CRM.');">
+      <div class="form-card-header">
+        <div class="form-card-eyebrow">Free · 60 seconds</div>
+        <div class="form-card-title">Get my home value</div>
+        <div class="form-card-sub">We'll send your report to your email within 24 hours.</div>
+      </div>
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+      </div>
+      <div class="form-group">
+        <label for="address">Property Address</label>
+        <input type="text" id="address" name="address" placeholder="123 N 51st Street, Omaha NE" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required />
+      </div>
+      <button type="submit" class="form-submit">Send my free valuation →</button>
+      <p class="form-disclaimer">By submitting, you agree to be contacted by Bennett Realty. We never sell your information.</p>
+    </form>
+  </div>
+</header>
+
+<section class="how-section">
+  <div class="how-inner">
+    <div class="section-eyebrow">How it works</div>
+    <h2 class="section-title">Three steps. No phone calls unless you want one.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Submit your address</h3>
+        <p>Takes 60 seconds. We just need the basics — address, property type, and where to send the report.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>We pull real comps</h3>
+        <p>A local agent reviews recent sales in your neighborhood, accounts for upgrades, and calculates a real-world range.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Get your report</h3>
+        <p>Delivered to your inbox within 24 hours. No follow-up sequence. No pressure to list. Yours to keep.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-band">
+  <div class="trust-inner">
+    <div>
+      <div class="trust-stat-num">214</div>
+      <div class="trust-stat-label">Omaha homes sold</div>
+    </div>
+    <div>
+      <div class="trust-stat-num">$94M</div>
+      <div class="trust-stat-label">Lifetime volume</div>
+    </div>
+    <div>
+      <div class="trust-stat-num">8 yrs</div>
+      <div class="trust-stat-label">Local experience</div>
+    </div>
+    <div>
+      <div class="trust-stat-num">4.9★</div>
+      <div class="trust-stat-label">Average review</div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <div class="testimonial-inner">
+    <div class="stars">★★★★★</div>
+    <blockquote>I just wanted to know what our place was worth before talking to anyone. Claire sent me a real report — actual comps, real numbers — and didn't pester me afterward. We ended up using her to sell six months later.</blockquote>
+    <div class="testimonial-author">
+      <strong>Marc &amp; Lila R.</strong>
+      Sold in Dundee, 2024
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready to know what your home is worth?</h2>
+  <p>Free, fast, and no strings attached. Most reports are back in your inbox in under 24 hours.</p>
+  <a href="#" onclick="document.getElementById('name').focus(); window.scrollTo({top:0, behavior:'smooth'});" class="cta-btn">Get my free valuation</a>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-mark">B</div>
+      Bennett Realty
+    </div>
+    <div class="footer-text">
+      4920 Underwood Ave, Omaha NE · (402) 555-0184<br />
+      NE License 20180294 · Equal Housing Opportunity
+    </div>
+    <div class="footer-meta">
+      © 2026 Bennett Realty · Site by GroundRise Studio
+    </div>
+    <div class="spec-note">
+      <strong>Concept design / portfolio piece.</strong> Fictional ad-campaign landing page built for portfolio purposes by GroundRise Studio. The agent, brokerage, statistics, and testimonial are illustrative. Imagery from Pexels.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
